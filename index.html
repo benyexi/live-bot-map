@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>席老师 · 机器人活地图</title>
+  <link rel="stylesheet" href="map.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">席老师 · 机器人活地图</div>
+    <span class="badge"><span class="dot"></span> LIVE · <span id="livecount">0</span></span>
+    <span class="meta" id="generated">加载中…</span>
+    <div class="spacer"></div>
+    <input class="search" id="search" type="search" placeholder="搜索名称 / 职责" />
+    <nav class="nav">
+      <a class="active" href="index.html">地图</a>
+      <a href="list.html">列表</a>
+      <a href="constellation.html">星座</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <div id="stage-wrap"><canvas id="stage"></canvas></div>
+    <aside class="side">
+      <div class="legend" id="legend"></div>
+      <div class="ticker" id="ticker"><h3>动态</h3></div>
+      <div class="list" id="botlist"></div>
+      <div class="foot">公开页只显示名称、职责、时间与笼统活动，不含对话内容。</div>
+    </aside>
+  </div>
+  <script src="config.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>

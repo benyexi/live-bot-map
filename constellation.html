@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>星座 · 机器人活地图</title>
+  <link rel="stylesheet" href="map.css" />
+  <style>
+    #sky { width: 100%; height: calc(100% - 54px); display:block; background: #030712; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">席老师 · 机器人活地图</div>
+    <span class="badge"><span class="dot"></span> LIVE · <span id="livecount">0</span></span>
+    <span class="meta" id="generated">加载中…</span>
+    <div class="spacer"></div>
+    <nav class="nav">
+      <a href="index.html">地图</a>
+      <a href="list.html">列表</a>
+      <a class="active" href="constellation.html">星座</a>
+    </nav>
+  </header>
+  <canvas id="sky"></canvas>
+  <script src="config.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const cfg = window.BOT_MAP_CONFIG || {};
+      const canvas = document.getElementById("sky");
+      const ctx = canvas.getContext("2d");
+      let data = null, t0 = performance.now();
+      const fmt = (iso) => { try { return new Date(iso).toLocaleString("zh-CN",{timeZone:cfg.DISPLAY_TZ||"Asia/Shanghai",hour12:false}); } catch { return iso||"—"; } };
+      async function load() {
+        const res = await fetch((cfg.FEED_URL||"status.json")+"?t="+Date.now(),{cache:"no-store"});
+        data = await res.json();
+        document.getElementById("generated").textContent = `更新 ${fmt(data.generated_at)} · ${data.counts?.bots||0} 星`;
+        document.getElementById("livecount").textContent = String(data.counts?.live??0);
+      }
+      function frame() {
+        const dpr = Math.min(devicePixelRatio||1,2);
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+        ctx.fillStyle = "#030712"; ctx.fillRect(0,0,w,h);
+        if (!data) { requestAnimationFrame(frame); return; }
+        const clusters = data.clusters || [];
+        const bots = data.bots || [];
+        const cx=w/2, cy=h/2, R=Math.min(w,h)*0.28;
+        const hubs = clusters.map((c,i)=>{
+          const a=i/clusters.length*Math.PI*2 - Math.PI/2;
+          return {...c, x:cx+Math.cos(a)*R, y:cy+Math.sin(a)*R*0.9};
+        });
+        const t=(performance.now()-t0)/1000;
+        hubs.forEach((h,i)=>{
+          const next=hubs[(i+1)%hubs.length];
+          ctx.strokeStyle=h.color+"33"; ctx.beginPath(); ctx.moveTo(h.x,h.y); ctx.lineTo(next.x,next.y); ctx.stroke();
+        });
+        const grouped={}; hubs.forEach(h=>grouped[h.key]=[]);
+        bots.forEach(b => (grouped[b.cluster]||grouped.other|| (grouped.other=[])).push(b));
+        hubs.forEach(h=>{
+          ctx.fillStyle=h.color; ctx.beginPath(); ctx.arc(h.x,h.y,3.5,0,Math.PI*2); ctx.fill();
+          (grouped[h.key]||[]).forEach((b,i,arr)=>{
+            const a=i/Math.max(arr.length,1)*Math.PI*2 + t*0.05;
+            const r=28+ (b.status==="live"?12:6);
+            const x=h.x+Math.cos(a)*r, y=h.y+Math.sin(a)*r;
+            const glow = b.status==="live" ? 0.9 : 0.35;
+            ctx.fillStyle=h.color; ctx.globalAlpha=glow;
+            ctx.beginPath(); ctx.arc(x,y, b.status==="live"?2.8:1.8,0,Math.PI*2); ctx.fill();
+            ctx.globalAlpha=1;
+          });
+        });
+        requestAnimationFrame(frame);
+      }
+      await load();
+      requestAnimationFrame(frame);
+      setInterval(load, cfg.REFRESH_MS||60000);
+    });
+  </script>
+</body>
+</html>
