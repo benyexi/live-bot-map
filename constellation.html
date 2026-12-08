@@ -12,8 +12,8 @@
 </head>
 <body>
   <header class="top">
-    <div class="brand">席老师 · 机器人活地图</div>
-    <span class="badge"><span class="dot"></span> LIVE · <span id="livecount">0</span></span>
+    <div class="brand">机器人活地图</div>
+    <span class="badge"><span class="dot"></span> · <span id="livecount">0</span></span>
     <span class="meta" id="generated">加载中…</span>
     <div class="spacer"></div>
     <nav class="nav">
@@ -35,7 +35,7 @@
         const res = await fetch((cfg.FEED_URL||"status.json")+"?t="+Date.now(),{cache:"no-store"});
         data = await res.json();
         document.getElementById("generated").textContent = `更新 ${fmt(data.generated_at)} · ${data.counts?.bots||0} 星`;
-        document.getElementById("livecount").textContent = String(data.counts?.live??0);
+        document.getElementById("livecount").textContent = String(data.counts?.bots??0);
       }
       function frame() {
         const dpr = Math.min(devicePixelRatio||1,2);
@@ -61,11 +61,10 @@
           ctx.fillStyle=h.color; ctx.beginPath(); ctx.arc(h.x,h.y,3.5,0,Math.PI*2); ctx.fill();
           (grouped[h.key]||[]).forEach((b,i,arr)=>{
             const a=i/Math.max(arr.length,1)*Math.PI*2 + t*0.05;
-            const r=28+ (b.status==="live"?12:6);
+            const r=34;
             const x=h.x+Math.cos(a)*r, y=h.y+Math.sin(a)*r;
-            const glow = b.status==="live" ? 0.9 : 0.35;
-            ctx.fillStyle=h.color; ctx.globalAlpha=glow;
-            ctx.beginPath(); ctx.arc(x,y, b.status==="live"?2.8:1.8,0,Math.PI*2); ctx.fill();
+            ctx.fillStyle=h.color; ctx.globalAlpha=0.75;
+            ctx.beginPath(); ctx.arc(x,y, 2.2,0,Math.PI*2); ctx.fill();
             ctx.globalAlpha=1;
           });
         });
