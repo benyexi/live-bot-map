@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-08T18:26:20+08:00",
+  "timezone": "Asia/Shanghai",
+  "tz_abbr": "北京时间",
+  "bots": [
+    {
+      "id": "04ff3928",
+      "name": "健康",
+      "cluster": "life"
+    },
+    {
+      "id": "0768caa9",
+      "name": "造BOT",
+      "cluster": "coord"
+    },
+    {
+      "id": "2db32fca",
+      "name": "解读屏幕",
+      "cluster": "other"
+    },
+    {
+      "id": "30a1cafe",
+      "name": "额度",
+      "cluster": "coord"
+    },
+    {
+      "id": "324cb110",
+      "name": "科技简报",
+      "cluster": "comms"
+    },
+    {
+      "id": "334d4d7d",
+      "name": "Sonnet",
+      "cluster": "eng"
+    },
+    {
+      "id": "517a428c",
+      "name": "文献",
+      "cluster": "research"
+    },
+    {
+      "id": "60c619a7",
+      "name": "导演",
+      "cluster": "series"
+    },
+    {
+      "id": "7ae4e061",
+      "name": "运动",
+      "cluster": "life"
+    },
+    {
+      "id": "82cc46a0",
+      "name": "记账",
+      "cluster": "life"
+    },
+    {
+      "id": "83333884",
+      "name": "Live Bot Map",
+      "cluster": "coord"
+    },
+    {
+      "id": "86231bdb",
+      "name": "磁盘巡检",
+      "cluster": "eng"
+    },
+    {
+      "id": "8e01f55d",
+      "name": "助教",
+      "cluster": "teaching"
+    },
+    {
+      "id": "8fac7fc2",
+      "name": "剧组·画面",
+      "cluster": "series"
+    },
+    {
+      "id": "963c7d74",
+      "name": "林业科普",
+      "cluster": "research"
+    },
+    {
+      "id": "af01e588",
+      "name": "论文",
+      "cluster": "research"
+    },
+    {
+      "id": "b1849d9d",
+      "name": "剧组·编导",
+      "cluster": "series"
+    },
+    {
+      "id": "b5f3d74d",
+      "name": "文书",
+      "cluster": "comms"
+    },
+    {
+      "id": "b9da4add",
+      "name": "读水·毛白杨剧组",
+      "cluster": "series"
+    },
+    {
+      "id": "c06a8f58",
+      "name": "登录巡检",
+      "cluster": "eng"
+    },
+    {
+      "id": "c2bfd7ec",
+      "name": "工作",
+      "cluster": "eng"
+    },
+    {
+      "id": "da050485",
+      "name": "剧组·剪辑",
+      "cluster": "series"
+    },
+    {
+      "id": "de8ed1ae",
+      "name": "Elise",
+      "cluster": "coord"
+    },
+    {
+      "id": "ef05982f",
+      "name": "剧组·声音",
+      "cluster": "series"
+    }
+  ],
+  "clusters": [
+    {
+      "key": "coord",
+      "name": "总控协调",
+      "color": "#e879f9"
+    },
+    {
+      "key": "research",
+      "name": "科研写作",
+      "color": "#38bdf8"
+    },
+    {
+      "key": "teaching",
+      "name": "教学",
+      "color": "#a3e635"
+    },
+    {
+      "key": "life",
+      "name": "健康生活",
+      "color": "#34d399"
+    },
+    {
+      "key": "series",
+      "name": "读水剧组",
+      "color": "#fb923c"
+    },
+    {
+      "key": "eng",
+      "name": "工程运维",
+      "color": "#818cf8"
+    },
+    {
+      "key": "comms",
+      "name": "文书简报",
+      "color": "#f472b6"
+    },
+    {
+      "key": "other",
+      "name": "其他",
+      "color": "#94a3b8"
+    }
+  ],
+  "projects": [],
+  "ticker": [],
+  "counts": {
+    "bots": 24,
+    "clusters": 8,
+    "projects": 0
+  }
+}
