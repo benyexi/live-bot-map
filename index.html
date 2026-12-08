@@ -4,16 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>席老师 · 机器人活地图</title>
+  <title>机器人活地图</title>
   <link rel="stylesheet" href="map.css" />
 </head>
 <body>
   <header class="top">
-    <div class="brand">席老师 · 机器人活地图</div>
-    <span class="badge"><span class="dot"></span> LIVE · <span id="livecount">0</span></span>
+    <div class="brand">机器人活地图</div>
+    <span class="badge"><span class="dot"></span> · <span id="livecount">0</span></span>
     <span class="meta" id="generated">加载中…</span>
     <div class="spacer"></div>
-    <input class="search" id="search" type="search" placeholder="搜索名称 / 职责" />
+    <input class="search" id="search" type="search" placeholder="搜索名称" />
     <nav class="nav">
       <a class="active" href="index.html">地图</a>
       <a href="list.html">列表</a>
@@ -24,9 +24,9 @@
     <div id="stage-wrap"><canvas id="stage"></canvas></div>
     <aside class="side">
       <div class="legend" id="legend"></div>
-      <div class="ticker" id="ticker"><h3>动态</h3></div>
+      <div class="ticker" id="ticker" style="display:none"></div>
       <div class="list" id="botlist"></div>
-      <div class="foot">公开页只显示名称、职责、时间与笼统活动，不含对话内容。</div>
+      <div class="foot">公开页只显示机器人名称与分组，不含职责、活动与时间。</div>
     </aside>
   </div>
   <script src="config.js"></script>

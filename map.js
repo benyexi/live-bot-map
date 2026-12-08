@@ -23,9 +23,8 @@
     if (state.filterCluster !== "all" && b.cluster !== state.filterCluster) return false;
     if (!state.q) return true;
     const q = state.q.toLowerCase();
-    return (b.name || "").toLowerCase().includes(q)
-      || (b.role || "").toLowerCase().includes(q)
-      || (b.id || "").includes(q);
+    // Privacy: search by name only (never role / activity).
+    return (b.name || "").toLowerCase().includes(q);
   }
 
   function clusterColor(key) {
@@ -80,7 +79,6 @@
     layoutNodes(state.data.bots || [], w, h);
     ctx.clearRect(0, 0, w, h);
 
-    // soft vignette grid
     ctx.save();
     ctx.strokeStyle = "rgba(148,163,184,0.05)";
     ctx.lineWidth = 1;
@@ -90,7 +88,6 @@
 
     const t = (performance.now() - state.t0) / 1000;
 
-    // hub links
     state.nodes.forEach((n) => {
       const on = matches(n.bot);
       ctx.beginPath();
@@ -101,7 +98,6 @@
       ctx.stroke();
     });
 
-    // hubs
     state.hubs.forEach((hub) => {
       const on = state.filterCluster === "all" || state.filterCluster === hub.key;
       ctx.beginPath();
@@ -116,17 +112,10 @@
       ctx.fillText(hub.name, hub.x, hub.y + 32);
     });
 
-    // bots
+    // Equal nodes — no live/activity pulse from private status fields.
     state.nodes.forEach((n) => {
       const on = matches(n.bot);
-      const live = n.bot.status === "live";
-      const r = live ? 7 + Math.sin(t * 2.4 + n.phase) * 1.3 : 5.5;
-      if (live && on) {
-        ctx.beginPath();
-        ctx.fillStyle = n.hub.color + "22";
-        ctx.arc(n.x, n.y, r + 10 + Math.sin(t * 2 + n.phase) * 2, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      const r = 6 + Math.sin(t * 1.2 + n.phase) * 0.4;
       ctx.beginPath();
       ctx.fillStyle = on ? n.hub.color : "rgba(100,116,139,0.45)";
       ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
@@ -155,31 +144,22 @@
       el.onclick = () => { state.filterCluster = el.dataset.k; renderSide(); };
     });
 
-    const ticks = (state.data.ticker || []).filter((t) => {
-      if (state.filterCluster === "all") return true;
-      const b = state.data.bots.find((x) => x.id === t.bot_id);
-      return b && b.cluster === state.filterCluster;
-    });
-    ticker.innerHTML = `<h3>动态</h3>` + (ticks.length
-      ? ticks.map((t) => `<div class="tick">${escapeHtml(t.text)}</div>`).join("")
-      : `<div class="tick">暂无动态</div>`);
+    if (ticker) {
+      ticker.innerHTML = "";
+      ticker.style.display = "none";
+    }
 
-    const bots = (state.data.bots || []).slice().sort((a, b) => {
-      const o = { live: 0, recent: 1, idle: 2, quiet: 3, unknown: 4 };
-      return (o[a.status] ?? 9) - (o[b.status] ?? 9) || a.name.localeCompare(b.name, "zh");
-    });
+    const bots = (state.data.bots || []).slice().sort((a, b) =>
+      a.name.localeCompare(b.name, "zh")
+    );
     list.innerHTML = `<h3>机器人 · ${bots.filter(matches).length}/${bots.length}</h3>`
       + bots.map((b) => {
         const on = matches(b);
         const color = clusterColor(b.cluster);
+        const cname = (state.data.clusters.find((c) => c.key === b.cluster) || {}).name || "";
         return `<div class="card ${on ? "glow" : "dim"}" style="--c:${color}">
-          <div class="row"><span class="name">${escapeHtml(b.name)}</span>
-          <span class="pill ${b.status}">${escapeHtml(b.status)}</span></div>
-          <div class="role">${escapeHtml(b.role || "")}</div>
-          <div class="row" style="margin-top:6px">
-            <span class="meta">${escapeHtml(b.activity)} · 例行 ${b.routines || 0}</span>
-            <span class="meta">${escapeHtml(fmtTime(b.last_seen))}</span>
-          </div>
+          <div class="row"><span class="name">${escapeHtml(b.name)}</span></div>
+          <div class="meta" style="margin-top:6px">${escapeHtml(cname)}</div>
         </div>`;
       }).join("");
   }
@@ -198,7 +178,7 @@
     const gen = $("#generated");
     if (gen) gen.textContent = `更新 ${fmtTime(data.generated_at)} · ${cfg.DISPLAY_TZ_ABBR || data.tz_abbr || ""} · ${data.counts?.bots || 0} 个机器人`;
     const live = $("#livecount");
-    if (live) live.textContent = String(data.counts?.live ?? 0);
+    if (live) live.textContent = String(data.counts?.bots ?? 0);
     renderSide();
   }
 
@@ -208,7 +188,10 @@
     const brand = $(".brand");
     if (brand) brand.textContent = title;
     const search = $("#search");
-    if (search) search.addEventListener("input", () => { state.q = search.value.trim(); renderSide(); });
+    if (search) {
+      search.placeholder = "搜索名称";
+      search.addEventListener("input", () => { state.q = search.value.trim(); renderSide(); });
+    }
     load().then(() => requestAnimationFrame(draw)).catch((e) => {
       const gen = $("#generated");
       if (gen) gen.textContent = "加载失败：" + e.message;
